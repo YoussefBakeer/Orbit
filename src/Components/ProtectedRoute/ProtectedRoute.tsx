@@ -1,17 +1,20 @@
-import React, { useContext } from 'react'
-import { AuthContext } from '../../Context/AuthContext';
-import {Login} from '../../Pages/Login/Login'
-import { Navigate, useNavigate } from 'react-router-dom';
-export default function ProtectedRoute(props) {
-      const {token} = useContext(AuthContext);
-      let x = useNavigate();
-  if(!token) {
-    return <Navigate to={"/Login"} />;
+import { useContext } from "react";
+import type { ReactNode } from "react";
+import { Navigate } from "react-router-dom";
+import { AuthContext } from "../../Context/AuthContext";
+
+interface ProtectedRouteProps {
+  children: ReactNode;
+}
+
+export default function ProtectedRoute({
+  children,
+}: ProtectedRouteProps) {
+  const token = useContext(AuthContext)?.token;
+
+  if (!token) {
+    return <Navigate to="/Login" replace />;
   }
-  
-  return (
-    <div>
-      {props.children}
-    </div>
-  )
+
+  return <>{children}</>;
 }

@@ -103,7 +103,7 @@ async function myHandleSubmit(values: SignupFormData) {
 
 
 
-const total = 12;
+
 
   return (
     <>
